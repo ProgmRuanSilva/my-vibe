@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-mode="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaporwave Design System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ── DARK MODE (was light.html — Vaporwave Day) ── */
+        [data-mode="dark"] {
+            --bg-base:      #FDF2F8;
+            --bg-cyan:      #CFFAFE;
+            --accent:       #F472B6;
+            --accent2:      #C084FC;
+            --text-main:    #312E81;
+            --card-bg:      #ffffff;
+            --card-border:  rgba(192,132,252,0.15);
+            --card-shadow:  0 1px 4px rgba(192,132,252,0.08);
+            --btn-shadow:   0 0 15px rgba(244,114,182,0.4);
+            --btn-shadow-h: 0 0 25px rgba(244,114,182,0.7);
+            --hero-grad:    linear-gradient(180deg, #FDF2F8 0%, #CFFAFE 100%);
+            --text-grad:    linear-gradient(90deg, #F472B6, #C084FC);
+            --footer-col:   #312E81;
+            --sub-text:     rgba(49,46,129,0.7);
+        }
+
+        /* ── LIGHT MODE (was dark.html — Synthwave) ── */
+        [data-mode="light"] {
+            --bg-base:      #0F1033;
+            --bg-cyan:      #7E3892;
+            --accent:       #D52BAD;
+            --accent2:      #F6A3BA;
+            --text-main:    #ffffff;
+            --card-bg:      rgba(39,38,116,0.3);
+            --card-border:  rgba(246,163,186,0.2);
+            --card-shadow:  none;
+            --btn-shadow:   0 0 20px rgba(213,43,173,0.6);
+            --btn-shadow-h: 0 0 35px rgba(213,43,173,0.9);
+            --hero-grad:    linear-gradient(180deg, #0F1033 0%, #272674 50%, #7E3892 100%);
+            --text-grad:    linear-gradient(90deg, #D52BAD, #F6A3BA);
+            --footer-col:   rgba(255,255,255,0.4);
+            --sub-text:     rgba(246,163,186,0.8);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        .hero {
+            background: var(--hero-grad);
+            padding: 6rem 1.5rem;
+            text-align: center;
+            transition: background 0.4s ease;
+        }
+
+        [data-mode="light"] .hero {
+            border-bottom: 1px solid rgba(126,56,146,0.5);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            margin-bottom: 1rem;
+            background: var(--text-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 1.125rem;
+            max-width: 32rem;
+            margin: 0 auto;
+            color: var(--sub-text);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        [data-mode="light"] .card {
+            backdrop-filter: blur(10px);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            color: var(--accent2);
+        }
+
+        [data-mode="light"] .card-title {
+            border-bottom: 1px solid rgba(213,43,173,0.3);
+            color: var(--text-main);
+        }
+
+        /* Colour swatches */
+        .swatch-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .swatch { width: 3rem; height: 3rem; border-radius: 0.5rem; flex-shrink: 0; }
+
+        /* Button */
+        .btn-glow {
+            background-color: var(--accent);
+            color: white;
+            box-shadow: var(--btn-shadow);
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            font-size: 1.125rem;
+            border: none;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+
+        [data-mode="light"] .btn-glow { border-radius: 9999px; }
+
+        .btn-glow:hover {
+            box-shadow: var(--btn-shadow-h);
+            transform: translateY(-2px);
+        }
+
+        /* Toggle */
+        .toggle-wrap {
+            position: fixed;
+            top: 1.25rem;
+            right: 1.5rem;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .toggle-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-main);
+            opacity: 0.6;
+            transition: color 0.4s;
+        }
+
+        .toggle-btn {
+            width: 3rem;
+            height: 1.6rem;
+            border-radius: 9999px;
+            background: var(--accent);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.4s ease;
+            box-shadow: var(--btn-shadow);
+        }
+
+        .toggle-btn::after {
+            content: '';
+            position: absolute;
+            top: 0.2rem;
+            left: 0.2rem;
+            width: 1.2rem;
+            height: 1.2rem;
+            border-radius: 50%;
+            background: white;
+            transition: transform 0.3s ease;
+        }
+
+        [data-mode="light"] .toggle-btn::after {
+            transform: translateX(1.4rem);
+        }
+
+        /* Prose highlight colours */
+        .hl-rose  { color: #F6A3BA; font-weight: 700; }
+        .hl-pink  { color: #F472B6; font-weight: 700; }
+        .hl-indigo { color: #312E81; font-weight: 700; }
+
+        /* Grid */
+        .main-grid {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .main-grid { grid-template-columns: 1fr 1fr; }
+            .span-2 { grid-column: span 2; }
+        }
+
+        .cta-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .cta-hint { font-size: 0.875rem; font-style: italic; opacity: 0.6; margin-top: 1rem; color: var(--sub-text); }
+
+        footer { text-align: center; padding: 2.5rem 1rem; font-size: 0.875rem; color: var(--footer-col); opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+    <!-- Toggle -->
+    <div class="toggle-wrap">
+        <span class="toggle-label" id="toggle-label">Dark</span>
+        <button class="toggle-btn" id="toggle" aria-label="Toggle mode" onclick="toggleMode()"></button>
+        <span class="toggle-label" id="toggle-label-r">Light</span>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+        <h1 class="hero-title" id="hero-title">VAPORWAVE DAY</h1>
+        <p class="hero-sub" id="hero-sub">
+            Uma interface iluminada, baseada nas estátuas de ciano e rosa da sua imagem. Pura luz e tons pastéis.
+        </p>
+    </header>
+
+    <!-- Main content -->
+    <main class="main-grid">
+
+        <!-- Palette card -->
+        <section class="card">
+            <h2 class="card-title" id="palette-title">Paleta Light Mode</h2>
+            <div id="swatches">
+                <!-- filled by JS -->
+            </div>
+        </section>
+
+        <!-- Components card -->
+        <section class="card cta-wrap" style="align-items: stretch;">
+            <h2 class="card-title" id="comp-title">Componentes UI Light</h2>
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;">
+                <button class="btn-glow" id="cta-btn">DAYTIME ACTION</button>
+                <p class="cta-hint" id="cta-hint">O efeito de brilho agora é difuso, como luz do sol.</p>
+            </div>
+        </section>
+
+        <!-- Typography card -->
+        <section class="card span-2">
+            <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:1rem;" id="typo-title">Exemplo de Tipografia</h2>
+            <p id="typo-body" style="line-height:1.75;opacity:0.9;"></p>
+        </section>
+
+    </main>
+
+    <footer id="footer-copy">&copy; 2026 Vaporwave Day Design System</footer>
+
+    <script>
+        const CONTENT = {
+            dark: {
+                heroTitle:   'VAPORWAVE DAY',
+                heroSub:     'Uma interface iluminada, baseada nas estátuas de ciano e rosa da sua imagem. Pura luz e tons pastéis.',
+                paletteTitle:'Paleta Light Mode',
+                swatches: [
+                    { color: '#FDF2F8', label: '#FDF2F8 - Pastel Milk (Base)', border: '1px solid rgba(0,0,0,0.05)' },
+                    { color: '#CFFAFE', label: '#CFFAFE - Pastel Cyan' },
+                    { color: '#F472B6', label: '#F472B6 - Vibrant Pink' },
+                ],
+                compTitle:   'Componentes UI Light',
+                ctaBtn:      'DAYTIME ACTION',
+                ctaHint:     'O efeito de brilho agora é difuso, como luz do sol.',
+                typoTitle:   'Exemplo de Tipografia',
+                typoHTML:    `O texto principal mudou para um <span class="hl-indigo">#312E81 - Índigo Escuro</span> para garantir máxima legibilidade contra o fundo ultra claro. Os <span class="hl-pink">destaques Rosa</span> ainda estão presentes, mas o contraste é maior. A interface parece limpa e arejada, mantendo a vibração Vaporwave original.`,
+                footer:      '© 2026 Vaporwave Day Design System',
+            },
+            light: {
+                heroTitle:   'RETRO VIBES',
+                heroSub:     'Uma interface inspirada nas cores do seu wallpaper: profundidade noturna com energia neon.',
+                paletteTitle:'Paleta de Cores',
+                swatches: [
+                    { color: '#0F1033', label: '#0F1033 - Midnight Blue' },
+                    { color: '#7E3892', label: '#7E3892 - Electric Purple' },
+                    { color: '#D52BAD', label: '#D52BAD - Neon Pink' },
+                ],
+                compTitle:   'Componentes UI',
+                ctaBtn:      'ACTION BUTTON',
+                ctaHint:     'Passe o mouse para ver o efeito de brilho neon.',
+                typoTitle:   'Exemplo de Título',
+                typoHTML:    `O uso do <span class="hl-rose">Sunset Rose (#F6A3BA)</span> em elementos de destaque no texto ajuda a manter a leitura suave sobre o fundo escuro, enquanto o degradê magenta cria o impacto visual necessário para títulos.`,
+                footer:      '© 2026 Synthwave Design System',
+            },
+        };
+
+        function render(mode) {
+            const c = CONTENT[mode];
+            document.getElementById('hero-title').textContent   = c.heroTitle;
+            document.getElementById('hero-sub').textContent     = c.heroSub;
+            document.getElementById('palette-title').textContent = c.paletteTitle;
+            document.getElementById('comp-title').textContent   = c.compTitle;
+            document.getElementById('cta-btn').textContent      = c.ctaBtn;
+            document.getElementById('cta-hint').textContent     = c.ctaHint;
+            document.getElementById('typo-title').textContent   = c.typoTitle;
+            document.getElementById('typo-body').innerHTML      = c.typoHTML;
+            document.getElementById('footer-copy').textContent  = c.footer;
+
+            const sw = document.getElementById('swatches');
+            sw.innerHTML = c.swatches.map(s => `
+                <div class="swatch-row">
+                    <div class="swatch" style="background:${s.color};${s.border ? 'border:'+s.border+';' : ''}"></div>
+                    <span>${s.label}</span>
+                </div>`).join('');
+        }
+
+        function toggleMode() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-mode');
+            const next = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-mode', next);
+            render(next);
+        }
+
+        // Initial render
+        render('dark');
+    </script>
+</body>
+</html>
